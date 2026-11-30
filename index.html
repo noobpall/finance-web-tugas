@@ -3,30 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <meta name="theme-color" content="#059669">
+    <meta id="metaThemeColor" name="theme-color" content="#059669">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Tabungan Ayam by Naufal Affan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Terapkan tema lebih awal sebelum halaman dirender agar tidak berkedip
+        (function() {
+            const savedTheme = localStorage.getItem('tabunganAyamTheme') || 'auto';
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const activeTheme = savedTheme === 'auto' ? (prefersDark ? 'dark' : 'light') : savedTheme;
+            document.documentElement.setAttribute('data-theme', activeTheme);
+        })();
+    </script>
     <style>
-        :root {
+        /* ================= DEFINISI TEMA WARNA ================= */
+        :root, [data-theme="light"] {
             --primary: #059669;
             --primary-hover: #047857;
+            --primary-soft: #ecfdf5;
+            --primary-border: #a7f3d0;
             --accent-indigo: #4f46e5;
             --accent-amber: #d97706;
-            --ai-accent: #10b981;
-            --bg-body: #f8fafc;
+            --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 50%, #eef2ff 100%);
             --card-bg: #ffffff;
+            --subcard-bg: #f8fafc;
+            --input-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
+            --row-border: #f1f5f9;
+            --table-head-bg: #f8fafc;
             --income: #10b981;
             --income-bg: #ecfdf5;
             --expense: #ef4444;
             --expense-bg: #fef2f2;
             --amber-bg: #fffbeb;
+            --proj-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            --proj-border: #c7d2fe;
+            --proj-total-bg: #ecfdf5;
+            --proj-total-text: #065f46;
+            --balance-gradient: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            --balance-label: #a7f3d0;
+            --ai-result-bg: #ffffff;
+            --ai-result-text: #1e293b;
+            --ai-result-strong: #312e81;
+            --shadow-main: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            --tab-bg: #f1f5f9;
+            --tab-active-bg: #ffffff;
+            --modal-backdrop: rgba(15, 23, 42, 0.55);
+        }
+
+        [data-theme="dark"] {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-soft: rgba(16, 185, 129, 0.14);
+            --primary-border: rgba(16, 185, 129, 0.35);
+            --accent-indigo: #818cf8;
+            --accent-amber: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #111827 100%);
+            --card-bg: #1e293b;
+            --subcard-bg: #0f172a;
+            --input-bg: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --row-border: #293548;
+            --table-head-bg: #162032;
+            --income: #34d399;
+            --income-bg: rgba(16, 185, 129, 0.15);
+            --expense: #f87171;
+            --expense-bg: rgba(239, 68, 68, 0.15);
+            --amber-bg: rgba(245, 158, 11, 0.16);
+            --proj-gradient: linear-gradient(135deg, #162032 0%, #1e1b4b 100%);
+            --proj-border: #3730a3;
+            --proj-total-bg: rgba(16, 185, 129, 0.18);
+            --proj-total-text: #6ee7b7;
+            --balance-gradient: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            --balance-label: #a7f3d0;
+            --ai-result-bg: #0f172a;
+            --ai-result-text: #e2e8f0;
+            --ai-result-strong: #a5b4fc;
+            --shadow-main: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+            --tab-bg: #0f172a;
+            --tab-active-bg: #1e293b;
+            --modal-backdrop: rgba(0, 0, 0, 0.72);
+        }
+
+        [data-theme="pastel-mint"] {
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --primary-soft: #ccfbf1;
+            --primary-border: #99f6e4;
+            --accent-indigo: #4f46e5;
+            --accent-amber: #d97706;
+            --bg-gradient: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 50%, #ccfbf1 100%);
+            --card-bg: #f7fdfa;
+            --subcard-bg: #ebf9f2;
+            --input-bg: #ffffff;
+            --text-main: #0f2922;
+            --text-muted: #4b6b63;
+            --border-color: #bce8d8;
+            --row-border: #e1f5ed;
+            --table-head-bg: #ebf9f2;
+            --proj-gradient: linear-gradient(135deg, #eefbf5 0%, #e0f7f4 100%);
+            --proj-border: #99f6e4;
+            --proj-total-bg: #d1fae5;
+            --proj-total-text: #065f46;
+            --balance-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            --balance-label: #ccfbf1;
+            --tab-bg: #e1f5ed;
+            --tab-active-bg: #ffffff;
+        }
+
+        [data-theme="pastel-pink"] {
+            --primary: #db2777;
+            --primary-hover: #be185d;
+            --primary-soft: #fce7f3;
+            --primary-border: #fbcfe8;
+            --accent-indigo: #7c3aed;
+            --accent-amber: #d97706;
+            --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #fff1f2 50%, #fae8ff 100%);
+            --card-bg: #fff9fb;
+            --subcard-bg: #fdf2f8;
+            --input-bg: #ffffff;
+            --text-main: #3b0d24;
+            --text-muted: #7c4d64;
+            --border-color: #f5d0e3;
+            --row-border: #fce7f3;
+            --table-head-bg: #fdf2f8;
+            --proj-gradient: linear-gradient(135deg, #fff5f8 0%, #fdf2f8 100%);
+            --proj-border: #f9a8d4;
+            --proj-total-bg: #fce7f3;
+            --proj-total-text: #9d174d;
+            --balance-gradient: linear-gradient(135deg, #9d174d 0%, #be185d 100%);
+            --balance-label: #fbcfe8;
+            --tab-bg: #fce7f3;
+            --tab-active-bg: #ffffff;
+        }
+
+        [data-theme="pastel-sky"] {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --primary-soft: #e0f2fe;
+            --primary-border: #bae6fd;
+            --accent-indigo: #4f46e5;
+            --accent-amber: #d97706;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0e7ff 100%);
+            --card-bg: #f8fcff;
+            --subcard-bg: #eef7ff;
+            --input-bg: #ffffff;
+            --text-main: #0c243b;
+            --text-muted: #4c6882;
+            --border-color: #c7e3f7;
+            --row-border: #e6f3fc;
+            --table-head-bg: #eef7ff;
+            --proj-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            --proj-border: #7dd3fc;
+            --proj-total-bg: #e0f2fe;
+            --proj-total-text: #075985;
+            --balance-gradient: linear-gradient(135deg, #075985 0%, #0284c7 100%);
+            --balance-label: #bae6fd;
+            --tab-bg: #e0f2fe;
+            --tab-active-bg: #ffffff;
+        }
+
+        [data-theme="pastel-lavender"] {
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --primary-soft: #ede9fe;
+            --primary-border: #ddd6fe;
+            --accent-indigo: #4f46e5;
+            --accent-amber: #d97706;
+            --bg-gradient: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 50%, #fae8ff 100%);
+            --card-bg: #fbfaff;
+            --subcard-bg: #f3effe;
+            --input-bg: #ffffff;
+            --text-main: #231342;
+            --text-muted: #615080;
+            --border-color: #dcd4f7;
+            --row-border: #efeafc;
+            --table-head-bg: #f3effe;
+            --proj-gradient: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            --proj-border: #c4b5fd;
+            --proj-total-bg: #ede9fe;
+            --proj-total-text: #5b21b6;
+            --balance-gradient: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+            --balance-label: #ddd6fe;
+            --tab-bg: #ede9fe;
+            --tab-active-bg: #ffffff;
+        }
+
+        [data-theme="pastel-peach"] {
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --primary-soft: #ffedd5;
+            --primary-border: #fed7aa;
+            --accent-indigo: #4f46e5;
+            --accent-amber: #b45309;
+            --bg-gradient: linear-gradient(135deg, #ffedd5 0%, #fff7ed 50%, #fef3c7 100%);
+            --card-bg: #fffcf8;
+            --subcard-bg: #fff4e6;
+            --input-bg: #ffffff;
+            --text-main: #381808;
+            --text-muted: #7a5440;
+            --border-color: #f7d9b9;
+            --row-border: #fcede0;
+            --table-head-bg: #fff4e6;
+            --proj-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            --proj-border: #fdba74;
+            --proj-total-bg: #ffedd5;
+            --proj-total-text: #9a3412;
+            --balance-gradient: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+            --balance-label: #fed7aa;
+            --tab-bg: #ffedd5;
+            --tab-active-bg: #ffffff;
         }
 
         * {
@@ -44,7 +238,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 50%, #eef2ff 100%);
+            background: var(--bg-gradient);
             color: var(--text-main);
             padding: calc(18px + env(safe-area-inset-top)) clamp(10px, 2.5vw, 24px) calc(24px + env(safe-area-inset-bottom));
             min-height: 100vh;
@@ -52,17 +246,51 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         /* ================= AUTH / LOGIN SCREEN ================= */
         .auth-wrapper {
             width: 100%;
             max-width: 440px;
-            background: #ffffff;
-            padding: clamp(22px, 5vw, 34px) clamp(18px, 5vw, 30px);
+            background: var(--card-bg);
+            padding: clamp(22px, 5vw, 32px) clamp(18px, 5vw, 28px);
             border-radius: 22px;
-            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .auth-top-theme {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .theme-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--subcard-bg);
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: var(--text-main);
+        }
+
+        .theme-pill select {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 2px 4px;
+            width: auto;
+            cursor: pointer;
+        }
+
+        .theme-pill select:focus {
+            box-shadow: none;
         }
 
         .auth-header {
@@ -105,7 +333,7 @@
         }
 
         .btn-local-entry:hover {
-            filter: brightness(1.03);
+            filter: brightness(1.04);
             transform: translateY(-1px);
         }
 
@@ -120,7 +348,7 @@
         .auth-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            background: #f1f5f9;
+            background: var(--tab-bg);
             padding: 4px;
             border-radius: 12px;
             margin-bottom: 18px;
@@ -139,14 +367,14 @@
         }
 
         .auth-tab.active {
-            background: #ffffff;
+            background: var(--tab-active-bg);
             color: var(--primary);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
         .reset-note {
             display: none;
-            background: #f8fafc;
+            background: var(--subcard-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 12px 14px;
@@ -206,7 +434,7 @@
 
         .back-login-btn:hover {
             color: var(--primary);
-            background: #f1f5f9;
+            background: var(--subcard-bg);
         }
 
         .auth-divider {
@@ -214,7 +442,7 @@
             align-items: center;
             text-align: center;
             margin: 16px 0;
-            color: #94a3b8;
+            color: var(--text-muted);
             font-size: 0.76rem;
         }
 
@@ -231,7 +459,7 @@
 
         .btn-google {
             width: 100%;
-            background: #ffffff;
+            background: var(--input-bg);
             color: var(--text-main);
             border: 1px solid var(--border-color);
             padding: 11px;
@@ -239,8 +467,7 @@
         }
 
         .btn-google:hover {
-            background: #f8fafc;
-            border-color: #cbd5e1;
+            background: var(--subcard-bg);
         }
 
         .auth-alert {
@@ -254,14 +481,14 @@
 
         .auth-alert.error {
             background: var(--expense-bg);
-            color: #b91c1c;
-            border: 1px solid #fecaca;
+            color: var(--expense);
+            border: 1px solid var(--expense);
         }
 
         .auth-alert.success {
             background: var(--income-bg);
-            color: #047857;
-            border: 1px solid #a7f3d0;
+            color: var(--primary);
+            border: 1px solid var(--primary);
         }
 
         /* ================= DASHBOARD SCREEN ================= */
@@ -271,8 +498,8 @@
             max-width: 1400px;
             padding: clamp(16px, 3vw, 34px) clamp(14px, 3.2vw, 38px);
             border-radius: clamp(16px, 2.5vw, 22px);
-            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: var(--shadow-main);
+            border: 1px solid var(--border-color);
             display: none;
             align-self: flex-start;
         }
@@ -298,14 +525,14 @@
         .brand-icon {
             width: clamp(42px, 6vw, 50px);
             height: clamp(42px, 6vw, 50px);
-            background: linear-gradient(135deg, #059669, #10b981);
+            background: var(--balance-gradient);
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: clamp(1.35rem, 3vw, 1.65rem);
-            box-shadow: 0 8px 16px -4px rgba(5, 150, 105, 0.35);
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.2);
             flex-shrink: 0;
         }
 
@@ -324,9 +551,9 @@
         .author-tag {
             font-size: 0.78rem;
             font-weight: 600;
-            color: #047857;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
             padding: 2px 9px;
             border-radius: 8px;
             letter-spacing: 0;
@@ -350,9 +577,9 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #f8fafc;
+            background: var(--subcard-bg);
             border: 1px solid var(--border-color);
-            padding: 8px 12px;
+            padding: 7px 12px;
             border-radius: 12px;
             min-width: 0;
         }
@@ -365,9 +592,9 @@
         }
 
         .api-inline-box input {
-            padding: 7px 10px;
-            font-size: 0.83rem;
-            width: 185px;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            width: 155px;
             min-width: 0;
         }
 
@@ -383,16 +610,16 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #f8fafc;
+            background: var(--subcard-bg);
             border: 1px solid var(--border-color);
-            padding: 7px 12px;
+            padding: 6px 10px;
             border-radius: 12px;
             font-size: 0.82rem;
             flex-wrap: wrap;
         }
 
         .sync-badge {
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 600;
             color: var(--primary);
             background: var(--income-bg);
@@ -402,20 +629,33 @@
         }
 
         .sync-badge.local {
-            color: #b45309;
+            color: var(--accent-amber);
             background: var(--amber-bg);
         }
 
+        .btn-profile {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 6px 11px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .btn-profile:hover {
+            filter: brightness(0.96);
+        }
+
         .btn-logout {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 6px 12px;
+            background: var(--expense-bg);
+            color: var(--expense);
+            padding: 6px 11px;
             font-size: 0.8rem;
             border-radius: 8px;
         }
 
         .btn-logout:hover {
-            background: #fecaca;
+            filter: brightness(0.95);
         }
 
         /* Summary Cards */
@@ -430,7 +670,7 @@
             padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2.5vw, 22px);
             border-radius: 16px;
             border: 1px solid var(--border-color);
-            background: #ffffff;
+            background: var(--card-bg);
             transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             flex-direction: column;
@@ -440,17 +680,17 @@
 
         .stat-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.12);
         }
 
         .stat-card.balance {
-            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            background: var(--balance-gradient);
             color: white;
             border: none;
         }
 
         .stat-card.balance .stat-label {
-            color: #a7f3d0;
+            color: var(--balance-label);
         }
 
         .stat-label {
@@ -480,7 +720,7 @@
         .progress-track {
             width: 100%;
             height: 8px;
-            background: #e2e8f0;
+            background: var(--border-color);
             border-radius: 999px;
             overflow: hidden;
             margin-top: 10px;
@@ -503,7 +743,7 @@
         }
 
         .panel-card {
-            background: #ffffff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: clamp(16px, 2.8vw, 24px);
@@ -567,14 +807,19 @@
             border-radius: 10px;
             font-size: 0.9rem;
             color: var(--text-main);
-            background: #ffffff;
+            background: var(--input-bg);
             transition: all 0.2s;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.75;
         }
 
         input:focus, select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+            box-shadow: 0 0 0 3px var(--primary-soft);
         }
 
         button {
@@ -608,8 +853,17 @@
         }
 
         .btn-indigo:hover {
-            background: #4338ca;
+            filter: brightness(0.92);
             transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--expense);
+            color: white;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            filter: brightness(0.9);
         }
 
         .btn-ai {
@@ -639,14 +893,14 @@
         }
 
         .btn-ghost:hover {
-            background: #fee2e2;
+            background: var(--expense-bg);
             color: var(--expense);
-            border-color: #fecaca;
+            border-color: var(--expense);
         }
 
         .btn-del-row {
             background: transparent;
-            color: #94a3b8;
+            color: var(--text-muted);
             padding: 6px 10px;
             font-size: 0.86rem;
         }
@@ -657,8 +911,9 @@
         }
 
         .btn-settle {
-            background: #f1f5f9;
-            color: #475569;
+            background: var(--subcard-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
             padding: 6px 10px;
             font-size: 0.76rem;
             border-radius: 8px;
@@ -672,12 +927,13 @@
         .btn-settle.done {
             background: var(--income-bg);
             color: var(--income);
+            border-color: transparent;
         }
 
         /* Projection Card & List */
         .projection-box {
-            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-            border: 1px solid #c7d2fe;
+            background: var(--proj-gradient);
+            border: 1px solid var(--proj-border);
             border-radius: 18px;
             padding: clamp(16px, 2.8vw, 22px);
             min-width: 0;
@@ -702,7 +958,7 @@
             list-style: none;
             padding: 0;
             margin: 0;
-            background: #ffffff;
+            background: var(--card-bg);
             border-radius: 12px;
             border: 1px solid var(--border-color);
             overflow: hidden;
@@ -713,7 +969,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 11px 14px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid var(--row-border);
             font-size: clamp(0.82rem, 2.5vw, 0.9rem);
             gap: 10px;
         }
@@ -725,10 +981,10 @@
 
         .projection-list li:last-child {
             border-bottom: none;
-            background: #ecfdf5;
+            background: var(--proj-total-bg);
             font-weight: 700;
             font-size: clamp(0.9rem, 2.8vw, 1rem);
-            color: #065f46;
+            color: var(--proj-total-text);
         }
 
         /* Loan Summary Mini Cards */
@@ -743,7 +999,7 @@
             padding: 12px 14px;
             border-radius: 12px;
             border: 1px solid var(--border-color);
-            background: #f8fafc;
+            background: var(--subcard-bg);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -777,7 +1033,7 @@
         }
 
         th {
-            background: #f8fafc;
+            background: var(--table-head-bg);
             color: var(--text-muted);
             font-weight: 600;
             font-size: 0.76rem;
@@ -790,7 +1046,7 @@
 
         td {
             padding: 12px 14px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid var(--row-border);
         }
 
         tr:last-child td {
@@ -804,7 +1060,7 @@
 
         .empty-cell {
             text-align: center;
-            color: #94a3b8;
+            color: var(--text-muted);
             padding: 24px 14px;
             width: 100%;
         }
@@ -835,7 +1091,7 @@
 
         /* AI Section */
         .ai-panel {
-            background: #f8fafc;
+            background: var(--subcard-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: clamp(16px, 2.8vw, 24px);
@@ -852,21 +1108,21 @@
         .result-box {
             margin-top: 18px;
             padding: clamp(16px, 2.8vw, 22px);
-            background: #ffffff;
-            border: 1px solid #c7d2fe;
+            background: var(--ai-result-bg);
+            border: 1px solid var(--proj-border);
             border-left: 4px solid var(--accent-indigo);
             border-radius: 12px;
             line-height: 1.75;
             font-size: clamp(0.88rem, 2.6vw, 0.94rem);
-            color: #1e293b;
+            color: var(--ai-result-text);
             display: none;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
             word-wrap: break-word;
             overflow-wrap: break-word;
         }
 
         .result-box strong {
-            color: #312e81;
+            color: var(--ai-result-strong);
         }
 
         .footer {
@@ -876,6 +1132,170 @@
             text-align: center;
             font-size: 0.8rem;
             color: var(--text-muted);
+        }
+
+        /* ================= PROFILE MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-backdrop);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            padding: clamp(20px, 4vw, 28px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            max-height: 90dvh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            background: var(--subcard-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 10px;
+        }
+
+        .modal-close:hover {
+            color: var(--expense);
+        }
+
+        .profile-summary-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--subcard-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--balance-gradient);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+
+        .profile-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-meta strong {
+            display: block;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .profile-meta span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .profile-section {
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .profile-section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .profile-section h4 {
+            margin: 0 0 10px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .profile-inline-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        .profile-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-note-box {
+            background: var(--subcard-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 13px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .danger-zone {
+            background: var(--expense-bg);
+            border: 1px solid var(--expense);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 8px;
+        }
+
+        .danger-zone h4 {
+            color: var(--expense);
+            margin: 0 0 6px;
+            font-size: 0.92rem;
+        }
+
+        .danger-zone p {
+            margin: 0 0 12px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            line-height: 1.45;
         }
 
         /* ================= AUTO-ADJUST MOBILE & TABLET (iOS & Android) ================= */
@@ -889,17 +1309,21 @@
         }
 
         @media (max-width: 768px) {
-            /* Mencegah auto-zoom pada iOS Safari saat input diklik */
             input, select, textarea {
                 font-size: 16px !important;
                 min-height: 44px;
+            }
+
+            .theme-pill select {
+                font-size: 14px !important;
+                min-height: 32px;
             }
 
             button {
                 min-height: 44px;
             }
 
-            .btn-ghost, .btn-logout, .btn-settle, .btn-del-row {
+            .btn-ghost, .btn-logout, .btn-profile, .btn-settle, .btn-del-row, .modal-close {
                 min-height: 36px;
             }
         }
@@ -928,7 +1352,6 @@
                 justify-content: space-between;
             }
 
-            /* Tata letak kartu saldo auto-adjust di layar HP */
             .summary-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -942,7 +1365,7 @@
                 font-size: clamp(1.35rem, 6vw, 1.65rem);
             }
 
-            .projection-inputs, .loan-summary, .ai-controls {
+            .projection-inputs, .loan-summary, .ai-controls, .profile-inline-row {
                 grid-template-columns: 1fr;
             }
 
@@ -950,7 +1373,7 @@
                 grid-template-columns: 1fr;
             }
 
-            /* AUTO-ADJUST TABEL MENJADI KARTU MOBILE (Bebas Geser Kanan-Kiri) */
+            /* AUTO-ADJUST TABEL MENJADI KARTU MOBILE */
             table, thead, tbody, tr, td {
                 display: block;
                 width: 100%;
@@ -967,7 +1390,7 @@
                 align-items: center;
                 gap: 6px 10px;
                 padding: 13px 14px;
-                border-bottom: 1px solid #f1f5f9;
+                border-bottom: 1px solid var(--row-border);
             }
 
             tbody tr:last-child {
@@ -980,7 +1403,6 @@
                 width: auto;
             }
 
-            /* Baris Transaksi Harian di Mobile */
             #transactionList td:nth-child(1) {
                 flex: 1 1 55%;
                 font-size: 0.92rem;
@@ -998,7 +1420,6 @@
                 flex: 0 0 auto;
             }
 
-            /* Baris Pinjaman / Utang-Piutang di Mobile */
             #loanList td:nth-child(1) {
                 flex: 0 1 auto;
                 font-size: 0.92rem;
@@ -1028,7 +1449,6 @@
             }
         }
 
-        /* Layar HP Ekstra Kecil (< 380px seperti iPhone SE / Android mini) */
         @media (max-width: 380px) {
             .summary-grid {
                 grid-template-columns: 1fr;
@@ -1040,6 +1460,22 @@
 
 <!-- ==================== HALAMAN LOGIN, MODE LOKAL & RESET SANDI ==================== -->
 <div id="authScreen" class="auth-wrapper">
+    <div class="auth-top-theme">
+        <div class="theme-pill">
+            <span>🎨</span>
+            <select id="authThemeSelect" aria-label="Pilih Tema Warna" onchange="ubahTema(this.value)">
+                <option value="auto">Otomatis (Perangkat)</option>
+                <option value="light">Default (Putih)</option>
+                <option value="dark">Dark Mode</option>
+                <option value="pastel-mint">Pastel Mint</option>
+                <option value="pastel-pink">Pastel Sakura</option>
+                <option value="pastel-sky">Pastel Sky</option>
+                <option value="pastel-lavender">Pastel Lavender</option>
+                <option value="pastel-peach">Pastel Peach</option>
+            </select>
+        </div>
+    </div>
+
     <div class="auth-header">
         <div class="brand-icon">🐔</div>
         <h1>Tabungan Ayam</h1>
@@ -1111,7 +1547,7 @@
 
 <!-- ==================== HALAMAN DASHBOARD UTAMA ==================== -->
 <div id="dashboardScreen" class="container">
-    <!-- Top Header, API Key & Akun -->
+    <!-- Top Header, Tema, API Key & Profil Akun -->
     <div class="top-bar">
         <div class="brand">
             <div class="brand-icon">🐔</div>
@@ -1122,6 +1558,20 @@
         </div>
 
         <div class="top-right-controls">
+            <div class="theme-pill">
+                <span>🎨 Tema</span>
+                <select id="dashboardThemeSelect" aria-label="Pilih Tema Warna" onchange="ubahTema(this.value)">
+                    <option value="auto">Otomatis</option>
+                    <option value="light">Default (Putih)</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="pastel-mint">Pastel Mint</option>
+                    <option value="pastel-pink">Pastel Sakura</option>
+                    <option value="pastel-sky">Pastel Sky</option>
+                    <option value="pastel-lavender">Pastel Lavender</option>
+                    <option value="pastel-peach">Pastel Peach</option>
+                </select>
+            </div>
+
             <div class="api-inline-box">
                 <label for="apiKey">🔑 Gemini</label>
                 <input type="password" id="apiKey" placeholder="Tempel API Key..." onchange="simpanData()">
@@ -1131,6 +1581,7 @@
             <div class="user-profile-pill">
                 <span id="syncStatus" class="sync-badge">☁️ Tersinkronisasi</span>
                 <span id="userEmailDisplay" style="font-weight: 600; color: var(--text-main);">Mode Lokal</span>
+                <button class="btn-profile" onclick="bukaModalProfil()">👤 Profil</button>
                 <button class="btn-logout" onclick="handleLogout()">Keluar</button>
             </div>
         </div>
@@ -1314,6 +1765,62 @@
     </div>
 </div>
 
+<!-- ==================== MODAL PROFIL & PENGATURAN AKUN ==================== -->
+<div id="profileModal" class="modal-overlay" onclick="if(event.target === this) tutupModalProfil()">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>👤 Profil & Pengaturan Akun</h3>
+            <button type="button" class="modal-close" onclick="tutupModalProfil()">✕</button>
+        </div>
+
+        <div id="profileAlert" class="auth-alert"></div>
+
+        <div class="profile-summary-box">
+            <div class="profile-avatar">🐔</div>
+            <div class="profile-meta">
+                <strong id="profileDisplayName">Pengguna Lokal</strong>
+                <span id="profileDisplayEmail">Tersimpan di browser perangkat ini</span>
+                <span id="profileProviderBadge" style="color: var(--primary); font-weight: 600; margin-top: 4px;">Mode Lokal</span>
+            </div>
+        </div>
+
+        <!-- Bagian 1: Ubah Nama Akun -->
+        <div class="profile-section">
+            <h4>✏️ Ubah Nama Tampilan</h4>
+            <div class="profile-inline-row">
+                <input type="text" id="profileNameInput" placeholder="Masukkan nama baru...">
+                <button type="button" id="btnSaveName" class="btn-primary" onclick="simpanNamaProfil()">Simpan Nama</button>
+            </div>
+        </div>
+
+        <!-- Bagian 2: Ubah Kata Sandi -->
+        <div class="profile-section">
+            <h4>🔒 Ubah Kata Sandi</h4>
+            <div id="passwordChangeForm" class="profile-stack">
+                <input type="password" id="oldPasswordInput" placeholder="Kata sandi saat ini">
+                <input type="password" id="newPasswordInput" placeholder="Kata sandi baru (minimal 6 karakter)" minlength="6">
+                <button type="button" id="btnChangePass" class="btn-indigo" onclick="ubahKataSandiProfil()">Perbarui Kata Sandi</button>
+            </div>
+            <div id="passwordNotAvailableNote" class="info-note-box" style="display: none;"></div>
+        </div>
+
+        <!-- Bagian 3: Hapus Akun / Data -->
+        <div class="profile-section">
+            <div class="danger-zone">
+                <h4>⚠️ Hapus Akun Permanen</h4>
+                <p id="deleteAccountDesc">
+                    Tindakan ini akan menghapus akun dan seluruh catatan keuangan kamu secara permanen dan tidak dapat dibatalkan.
+                </p>
+                <div class="profile-stack">
+                    <input type="password" id="deletePasswordInput" placeholder="Masukkan kata sandi untuk verifikasi" style="display: none;">
+                    <input type="text" id="deleteConfirmInput" placeholder="Ketik HAPUS untuk konfirmasi">
+                    <button type="button" id="btnDeleteAccount" class="btn-danger" onclick="hapusAkunPermanen()">Hapus Akun Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ==================== FIREBASE SDK & LOGIKA APLIKASI ==================== -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1324,6 +1831,11 @@
         createUserWithEmailAndPassword,
         sendPasswordResetEmail,
         updateProfile,
+        updatePassword,
+        EmailAuthProvider,
+        reauthenticateWithCredential,
+        reauthenticateWithPopup,
+        deleteUser,
         GoogleAuthProvider,
         signInWithPopup,
         signOut
@@ -1332,6 +1844,7 @@
         getFirestore,
         doc,
         setDoc,
+        deleteDoc,
         onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1354,7 +1867,52 @@
         console.warn("Firebase offline atau belum terhubung:", e);
     }
 
-    // State Aplikasi
+    // ================= PENGELOLA TEMA & AUTO DARK MODE =================
+    const THEME_STORAGE_KEY = 'tabunganAyamTheme';
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const themeMetaColors = {
+        'light': '#059669',
+        'dark': '#0f172a',
+        'pastel-mint': '#0d9488',
+        'pastel-pink': '#db2777',
+        'pastel-sky': '#0284c7',
+        'pastel-lavender': '#7c3aed',
+        'pastel-peach': '#ea580c'
+    };
+
+    function terapkanTemaAktif(pilihan) {
+        const resolved = pilihan === 'auto' ? (systemDarkQuery.matches ? 'dark' : 'light') : pilihan;
+        document.documentElement.setAttribute('data-theme', resolved);
+
+        const metaTag = document.getElementById('metaThemeColor');
+        if (metaTag) {
+            metaTag.setAttribute('content', themeMetaColors[resolved] || '#059669');
+        }
+
+        const authSel = document.getElementById('authThemeSelect');
+        const dashSel = document.getElementById('dashboardThemeSelect');
+        if (authSel) authSel.value = pilihan;
+        if (dashSel) dashSel.value = pilihan;
+    }
+
+    window.ubahTema = function(pilihan) {
+        localStorage.setItem(THEME_STORAGE_KEY, pilihan);
+        terapkanTemaAktif(pilihan);
+    };
+
+    // Dengarkan perubahan tema sistem perangkat secara real-time
+    systemDarkQuery.addEventListener('change', () => {
+        const currentPref = localStorage.getItem(THEME_STORAGE_KEY) || 'auto';
+        if (currentPref === 'auto') {
+            terapkanTemaAktif('auto');
+        }
+    });
+
+    // Inisialisasi dropdown tema saat halaman siap
+    terapkanTemaAktif(localStorage.getItem(THEME_STORAGE_KEY) || 'auto');
+
+    // ================= STATE APLIKASI & AKUN =================
     let storageMode = 'local';
     let currentUser = null;
     let unsubscribeSnapshot = null;
@@ -1367,8 +1925,8 @@
 
     const LOCAL_SESSION_KEY = 'tabunganAyamLocalSession';
     const LOCAL_DATA_KEY = 'tabunganAyamLocalData';
+    const LOCAL_NAME_KEY = 'tabunganAyamLocalName';
 
-    // UI Helper Auth
     function showAuthAlert(msg, type = 'error') {
         const box = document.getElementById('authAlert');
         box.textContent = msg;
@@ -1378,6 +1936,17 @@
 
     function hideAuthAlert() {
         document.getElementById('authAlert').style.display = 'none';
+    }
+
+    function showProfileAlert(msg, type = 'error') {
+        const box = document.getElementById('profileAlert');
+        box.textContent = msg;
+        box.className = 'auth-alert ' + type;
+        box.style.display = 'block';
+    }
+
+    function hideProfileAlert() {
+        document.getElementById('profileAlert').style.display = 'none';
     }
 
     window.switchAuthTab = function(mode) {
@@ -1419,6 +1988,16 @@
         }
     };
 
+    function perbaruiLabelHeader() {
+        if (storageMode === 'local') {
+            const namaLokal = localStorage.getItem(LOCAL_NAME_KEY) || "Pengguna Lokal";
+            document.getElementById('userEmailDisplay').textContent = namaLokal;
+        } else if (currentUser) {
+            const labelUser = currentUser.displayName ? currentUser.displayName : currentUser.email;
+            document.getElementById('userEmailDisplay').textContent = labelUser;
+        }
+    }
+
     // Masuk Tanpa Email (Simpan Lokal di Browser)
     window.handleLocalEntry = function() {
         localStorage.setItem(LOCAL_SESSION_KEY, 'true');
@@ -1437,7 +2016,7 @@
         const badge = document.getElementById('syncStatus');
         badge.textContent = "📱 Mode Lokal";
         badge.className = "sync-badge local";
-        document.getElementById('userEmailDisplay').textContent = "Browser Perangkat Ini";
+        perbaruiLabelHeader();
 
         const saved = JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)) || {};
         transaksi = saved.transaksi || [];
@@ -1463,8 +2042,7 @@
 
         const badge = document.getElementById('syncStatus');
         badge.className = "sync-badge";
-        const labelUser = user.displayName ? `${user.displayName}` : user.email;
-        document.getElementById('userEmailDisplay').textContent = labelUser;
+        perbaruiLabelHeader();
 
         mulaiSinkronisasiCloud(user.uid);
     }
@@ -1502,6 +2080,7 @@
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
                 if (nama) {
                     await updateProfile(cred.user, { displayName: nama });
+                    perbaruiLabelHeader();
                 }
             } else if (authMode === 'reset') {
                 await sendPasswordResetEmail(auth, email);
@@ -1552,7 +2131,211 @@
         }
     };
 
-    // Pantau Status Autentikasi saat halaman dimuat
+    // ================= MODAL PROFIL: NAMA, PASSWORD & HAPUS AKUN =================
+    function cekProviderPassword() {
+        if (storageMode !== 'cloud' || !currentUser) return false;
+        return currentUser.providerData.some(p => p.providerId === 'password');
+    }
+
+    window.bukaModalProfil = function() {
+        hideProfileAlert();
+        document.getElementById('oldPasswordInput').value = '';
+        document.getElementById('newPasswordInput').value = '';
+        document.getElementById('deletePasswordInput').value = '';
+        document.getElementById('deleteConfirmInput').value = '';
+
+        const passForm = document.getElementById('passwordChangeForm');
+        const passNote = document.getElementById('passwordNotAvailableNote');
+        const delPassInput = document.getElementById('deletePasswordInput');
+        const delDesc = document.getElementById('deleteAccountDesc');
+
+        if (storageMode === 'local') {
+            const namaLokal = localStorage.getItem(LOCAL_NAME_KEY) || "Pengguna Lokal";
+            document.getElementById('profileDisplayName').textContent = namaLokal;
+            document.getElementById('profileDisplayEmail').textContent = "Data tersimpan di browser perangkat ini";
+            document.getElementById('profileProviderBadge').textContent = "📱 Mode Lokal (Tanpa Email)";
+            document.getElementById('profileNameInput').value = namaLokal;
+
+            passForm.style.display = 'none';
+            passNote.style.display = 'block';
+            passNote.textContent = "Kamu sedang menggunakan Mode Lokal tanpa email sehingga akun ini tidak menggunakan kata sandi.";
+
+            delPassInput.style.display = 'none';
+            delDesc.textContent = "Tindakan ini akan menghapus seluruh data transaksi, proyeksi, dan catatan pinjaman yang tersimpan di browser perangkat ini secara permanen.";
+        } else if (currentUser) {
+            const namaCloud = currentUser.displayName || "Pengguna Tabungan Ayam";
+            const isEmailPass = cekProviderPassword();
+
+            document.getElementById('profileDisplayName').textContent = namaCloud;
+            document.getElementById('profileDisplayEmail').textContent = currentUser.email;
+            document.getElementById('profileProviderBadge').textContent = isEmailPass ? "☁️ Akun Email & Kata Sandi" : "☁️ Akun Terhubung Google";
+            document.getElementById('profileNameInput').value = currentUser.displayName || "";
+
+            if (isEmailPass) {
+                passForm.style.display = 'flex';
+                passNote.style.display = 'none';
+                delPassInput.style.display = 'block';
+            } else {
+                passForm.style.display = 'none';
+                passNote.style.display = 'block';
+                passNote.textContent = "Akun ini masuk menggunakan Google. Pengelolaan kata sandi dilakukan langsung melalui pengaturan keamanan Akun Google kamu.";
+                delPassInput.style.display = 'none';
+            }
+
+            delDesc.textContent = "Tindakan ini akan menghapus akun serta seluruh data transaksi, proyeksi, dan catatan pinjaman di cloud secara permanen.";
+        }
+
+        document.getElementById('profileModal').style.display = 'flex';
+    };
+
+    window.tutupModalProfil = function() {
+        document.getElementById('profileModal').style.display = 'none';
+    };
+
+    window.simpanNamaProfil = async function() {
+        hideProfileAlert();
+        const namaBaru = document.getElementById('profileNameInput').value.trim();
+        if (!namaBaru) {
+            showProfileAlert("Nama tampilan tidak boleh kosong.", "error");
+            return;
+        }
+
+        const btn = document.getElementById('btnSaveName');
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+
+        try {
+            if (storageMode === 'local') {
+                localStorage.setItem(LOCAL_NAME_KEY, namaBaru);
+                document.getElementById('profileDisplayName').textContent = namaBaru;
+                perbaruiLabelHeader();
+                showProfileAlert("Nama tampilan lokal berhasil diperbarui!", "success");
+            } else if (currentUser) {
+                await updateProfile(currentUser, { displayName: namaBaru });
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    displayName: namaBaru,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                document.getElementById('profileDisplayName').textContent = namaBaru;
+                perbaruiLabelHeader();
+                showProfileAlert("Nama akun berhasil diperbarui!", "success");
+            }
+        } catch (err) {
+            showProfileAlert("Gagal mengubah nama: " + err.message, "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Simpan Nama";
+        }
+    };
+
+    window.ubahKataSandiProfil = async function() {
+        hideProfileAlert();
+        if (storageMode !== 'cloud' || !currentUser) return;
+
+        const oldPass = document.getElementById('oldPasswordInput').value;
+        const newPass = document.getElementById('newPasswordInput').value;
+
+        if (!oldPass || !newPass) {
+            showProfileAlert("Harap isi kata sandi saat ini dan kata sandi baru.", "error");
+            return;
+        }
+        if (newPass.length < 6) {
+            showProfileAlert("Kata sandi baru minimal harus 6 karakter.", "error");
+            return;
+        }
+
+        const btn = document.getElementById('btnChangePass');
+        btn.disabled = true;
+        btn.textContent = "Memperbarui...";
+
+        try {
+            const credential = EmailAuthProvider.credential(currentUser.email, oldPass);
+            await reauthenticateWithCredential(currentUser, credential);
+            await updatePassword(currentUser, newPass);
+
+            document.getElementById('oldPasswordInput').value = '';
+            document.getElementById('newPasswordInput').value = '';
+            showProfileAlert("Kata sandi berhasil diperbarui!", "success");
+        } catch (err) {
+            let pesan = err.message;
+            if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                pesan = "Kata sandi saat ini salah. Silakan periksa kembali.";
+            } else if (err.code === 'auth/weak-password') {
+                pesan = "Kata sandi baru terlalu lemah (minimal 6 karakter).";
+            }
+            showProfileAlert(pesan, "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Perbarui Kata Sandi";
+        }
+    };
+
+    window.hapusAkunPermanen = async function() {
+        hideProfileAlert();
+        const konfirmasi = document.getElementById('deleteConfirmInput').value.trim().toUpperCase();
+        if (konfirmasi !== 'HAPUS') {
+            showProfileAlert("Ketik kata HAPUS pada kolom konfirmasi terlebih dahulu.", "error");
+            return;
+        }
+
+        const btn = document.getElementById('btnDeleteAccount');
+        btn.disabled = true;
+        btn.textContent = "Menghapus...";
+
+        try {
+            if (storageMode === 'local') {
+                localStorage.removeItem(LOCAL_DATA_KEY);
+                localStorage.removeItem(LOCAL_SESSION_KEY);
+                localStorage.removeItem(LOCAL_NAME_KEY);
+                tutupModalProfil();
+                tampilkanHalamanLogin();
+                showAuthAlert("Profil lokal dan seluruh catatan di browser perangkat ini telah dihapus.", "success");
+                return;
+            }
+
+            if (!currentUser) return;
+            const isEmailPass = cekProviderPassword();
+
+            if (isEmailPass) {
+                const passVerifikasi = document.getElementById('deletePasswordInput').value;
+                if (!passVerifikasi) {
+                    showProfileAlert("Masukkan kata sandi akun kamu untuk memverifikasi penghapusan.", "error");
+                    btn.disabled = false;
+                    btn.textContent = "Hapus Akun Sekarang";
+                    return;
+                }
+                const credential = EmailAuthProvider.credential(currentUser.email, passVerifikasi);
+                await reauthenticateWithCredential(currentUser, credential);
+            } else {
+                await reauthenticateWithPopup(currentUser, new GoogleAuthProvider());
+            }
+
+            const uidHapus = currentUser.uid;
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            // Hapus dokumen data user di Firestore lalu hapus akun Auth
+            await deleteDoc(doc(db, "users", uidHapus));
+            await deleteUser(currentUser);
+
+            tutupModalProfil();
+            tampilkanHalamanLogin();
+            showAuthAlert("Akun dan seluruh data keuangan kamu telah berhasil dihapus secara permanen.", "success");
+        } catch (err) {
+            let pesan = err.message;
+            if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                pesan = "Kata sandi verifikasi salah. Penghapusan akun dibatalkan.";
+            } else if (err.code === 'auth/popup-closed-by-user') {
+                pesan = "Verifikasi Google dibatalkan sebelum selesai.";
+            }
+            showProfileAlert(pesan, "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Hapus Akun Sekarang";
+        }
+    };
+
+    // ================= PANTAU AUTENTIKASI & CLOUD SYNC =================
     if (auth) {
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -1567,7 +2350,6 @@
         masukDashboardLokal();
     }
 
-    // Sinkronisasi Real-time dengan Cloud Firestore
     function mulaiSinkronisasiCloud(uid) {
         const userDocRef = doc(db, "users", uid);
         setSyncStatus("⏳ Memuat...");
@@ -1604,7 +2386,6 @@
         document.getElementById('syncStatus').textContent = teks;
     }
 
-    // Fungsi Penyimpanan Terpadu (Otomatis Lokal atau Cloud sesuai mode aktif)
     window.simpanData = function() {
         const gaji = parseAngka(document.getElementById('nextSalaryInput').value);
         const pengeluaran = parseAngka(document.getElementById('nextExpenseInput').value);
@@ -1635,6 +2416,7 @@
             try {
                 await setDoc(doc(db, "users", currentUser.uid), {
                     email: currentUser.email,
+                    displayName: currentUser.displayName || "",
                     ...payload
                 }, { merge: true });
 
@@ -1646,7 +2428,7 @@
         }, 400);
     };
 
-    // Helper Format Ribuan dengan Titik (.)
+    // ================= FORMATTER & TRANSAKSI =================
     function formatRibuanString(val) {
         const angkaStr = String(val || '').replace(/\D/g, '');
         if (!angkaStr) return '';
@@ -1766,6 +2548,7 @@
         window.simpanData();
     };
 
+    // ================= PINJAMAN / UTANG-PIUTANG =================
     function renderPinjaman() {
         const list = document.getElementById('loanList');
         let totalPiutang = 0;
@@ -1796,7 +2579,7 @@
                     <tr class="${rowClass}">
                         <td style="font-weight: 600;">${item.nama}</td>
                         <td><span class="pill ${pillClass}">${labelTipe}</span></td>
-                        <td style="color: #64748b;">${item.catatan || "-"}</td>
+                        <td style="color: var(--text-muted);">${item.catatan || "-"}</td>
                         <td style="font-weight: 600; white-space: nowrap;">${formatRupiah(item.nominal)}</td>
                         <td style="text-align: center; white-space: nowrap;">
                             <button class="${btnClass}" onclick="toggleLunas(${index})">${btnText}</button>
@@ -1849,6 +2632,7 @@
         window.simpanData();
     };
 
+    // ================= ANALISIS KEUANGAN AI (GEMINI 3.8 FLASH + AUTO RETRY) =================
     function formatMarkdownSederhana(teks) {
         return teks
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
@@ -1902,25 +2686,46 @@
         resultBox.innerHTML = "<em>AI sedang membaca catatan transaksi, proyeksi gaji, dan daftar utang/piutang...</em>";
 
         try {
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{
-                        parts: [{ text: instruksi + dataLengkap }]
-                    }]
-                })
-            });
+            let data = null;
+            const maxPercobaan = 3;
 
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.error?.message || "Gagal menghubungi API.");
+            for (let percobaan = 1; percobaan <= maxPercobaan; percobaan++) {
+                if (percobaan > 1) {
+                    resultBox.innerHTML = `<em>Server AI sedang padat, mencoba ulang otomatis (${percobaan}/${maxPercobaan})...</em>`;
+                    await new Promise(resolve => setTimeout(resolve, 2500));
+                }
+
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: instruksi + dataLengkap }]
+                        }]
+                    })
+                });
+
+                data = await response.json();
+
+                if (response.ok) {
+                    break;
+                }
+
+                const pesanError = data.error?.message || "";
+                const sedangSibuk = response.status === 503 || pesanError.toLowerCase().includes("high demand");
+
+                if (!sedangSibuk || percobaan === maxPercobaan) {
+                    if (sedangSibuk) {
+                        throw new Error("Server Google Gemini sedang sangat sibuk saat ini. Silakan tunggu sekitar 1 menit lalu coba klik lagi.");
+                    }
+                    throw new Error(pesanError || "Gagal menghubungi API.");
+                }
             }
 
             const hasilTeks = data.candidates[0].content.parts[0].text;
             resultBox.innerHTML = formatMarkdownSederhana(hasilTeks);
         } catch (error) {
-            resultBox.innerHTML = `<span style="color: #dc2626;"><strong>Terjadi kesalahan:</strong> ${error.message}</span>`;
+            resultBox.innerHTML = `<span style="color: var(--expense);"><strong>Terjadi kesalahan:</strong> ${error.message}</span>`;
         } finally {
             aiBtn.disabled = false;
             aiBtn.textContent = "Analisis Keuangan Sekarang";
