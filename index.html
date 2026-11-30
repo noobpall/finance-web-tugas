@@ -2,8 +2,11 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Palm Finance by Naufal Affan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#059669">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Tabungan Ayam by Naufal Affan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,14 +32,16 @@
         * {
             box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 50%, #eef2ff 100%);
             color: var(--text-main);
             margin: 0;
-            padding: 24px 20px;
+            padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -47,7 +52,7 @@
             width: 100%;
             max-width: 440px;
             background: #ffffff;
-            padding: 36px 32px;
+            padding: 32px 28px;
             border-radius: 22px;
             box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.9);
@@ -55,27 +60,51 @@
 
         .auth-header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .auth-header .brand-icon {
-            margin: 0 auto 14px;
-            width: 56px;
-            height: 56px;
-            font-size: 1.75rem;
+            margin: 0 auto 12px;
+            width: 58px;
+            height: 58px;
+            font-size: 1.9rem;
         }
 
         .auth-header h1 {
             margin: 0;
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             font-weight: 700;
             color: var(--text-main);
         }
 
         .auth-header p {
             margin: 6px 0 0;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
+        }
+
+        .btn-local-entry {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff;
+            padding: 13px 16px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.45);
+            margin-bottom: 6px;
+        }
+
+        .btn-local-entry:hover {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+        }
+
+        .local-hint {
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
         }
 
         .auth-tabs {
@@ -84,7 +113,7 @@
             background: #f1f5f9;
             padding: 4px;
             border-radius: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .auth-tab {
@@ -93,7 +122,7 @@
             background: transparent;
             border-radius: 9px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
             cursor: pointer;
             transition: all 0.2s;
@@ -111,7 +140,7 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 12px 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-size: 0.84rem;
             color: var(--text-muted);
             line-height: 1.5;
@@ -152,7 +181,7 @@
         .back-login-wrap {
             display: none;
             text-align: center;
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         .back-login-btn {
@@ -160,7 +189,7 @@
             color: var(--text-muted);
             font-size: 0.84rem;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 8px 12px;
         }
 
         .back-login-btn:hover {
@@ -172,9 +201,9 @@
             display: flex;
             align-items: center;
             text-align: center;
-            margin: 18px 0;
+            margin: 16px 0;
             color: #94a3b8;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .auth-divider::before,
@@ -262,7 +291,7 @@
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.55rem;
+            font-size: 1.65rem;
             box-shadow: 0 8px 16px -4px rgba(5, 150, 105, 0.35);
             flex-shrink: 0;
         }
@@ -280,7 +309,7 @@
         }
 
         .author-tag {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #047857;
             background: #ecfdf5;
@@ -293,7 +322,7 @@
         .top-bar p {
             margin: 4px 0 0;
             color: var(--text-muted);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
         .top-right-controls {
@@ -323,7 +352,7 @@
         .api-inline-box input {
             padding: 7px 10px;
             font-size: 0.83rem;
-            width: 200px;
+            width: 190px;
         }
 
         .api-inline-box a {
@@ -343,6 +372,7 @@
             padding: 7px 12px;
             border-radius: 12px;
             font-size: 0.82rem;
+            flex-wrap: wrap;
         }
 
         .sync-badge {
@@ -352,6 +382,12 @@
             background: var(--income-bg);
             padding: 3px 8px;
             border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .sync-badge.local {
+            color: #b45309;
+            background: var(--amber-bg);
         }
 
         .btn-logout {
@@ -401,7 +437,7 @@
         }
 
         .stat-label {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-muted);
             display: flex;
@@ -410,10 +446,11 @@
         }
 
         .stat-value {
-            font-size: 1.42rem;
+            font-size: 1.4rem;
             font-weight: 700;
             margin-top: 8px;
             letter-spacing: -0.02em;
+            word-break: break-word;
         }
 
         .income-val { color: var(--income); }
@@ -505,7 +542,7 @@
             padding: 10px 13px;
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--text-main);
             background: #ffffff;
             transition: all 0.2s;
@@ -587,8 +624,8 @@
         .btn-del-row {
             background: transparent;
             color: #94a3b8;
-            padding: 4px 8px;
-            font-size: 0.84rem;
+            padding: 6px 10px;
+            font-size: 0.86rem;
         }
 
         .btn-del-row:hover {
@@ -599,7 +636,7 @@
         .btn-settle {
             background: #f1f5f9;
             color: #475569;
-            padding: 5px 10px;
+            padding: 6px 10px;
             font-size: 0.76rem;
             border-radius: 8px;
         }
@@ -654,6 +691,7 @@
             padding: 11px 16px;
             border-bottom: 1px solid #f1f5f9;
             font-size: 0.9rem;
+            gap: 10px;
         }
 
         .projection-list li:last-child {
@@ -697,6 +735,7 @@
             border: 1px solid var(--border-color);
             border-radius: 14px;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
@@ -715,6 +754,7 @@
             padding: 11px 14px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
         }
 
         td {
@@ -773,7 +813,7 @@
 
         .result-box {
             margin-top: 20px;
-            padding: 24px;
+            padding: 22px;
             background: #ffffff;
             border: 1px solid #c7d2fe;
             border-left: 4px solid var(--accent-indigo);
@@ -783,6 +823,7 @@
             color: #1e293b;
             display: none;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            word-wrap: break-word;
         }
 
         .result-box strong {
@@ -798,6 +839,7 @@
             color: var(--text-muted);
         }
 
+        /* ================= MOBILE & TABLET OPTIMIZATION (iOS & Android) ================= */
         @media (max-width: 1120px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
@@ -807,32 +849,152 @@
             }
         }
 
+        @media (max-width: 768px) {
+            /* Mencegah auto-zoom pada iOS Safari saat input diklik */
+            input, select, textarea {
+                font-size: 16px !important;
+                min-height: 44px;
+            }
+
+            button {
+                min-height: 44px;
+            }
+
+            .btn-ghost, .btn-logout, .btn-settle, .btn-del-row {
+                min-height: 36px;
+            }
+        }
+
         @media (max-width: 640px) {
+            body {
+                padding: calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
+            }
+
+            .auth-wrapper {
+                padding: 26px 20px;
+                border-radius: 18px;
+            }
+
             .container {
                 width: 100%;
-                padding: 18px;
+                padding: 18px 15px;
+                border-radius: 18px;
             }
-            .summary-grid, .projection-inputs, .loan-summary, .ai-controls {
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                margin-bottom: 18px;
+                padding-bottom: 16px;
+            }
+
+            .brand-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.45rem;
+            }
+
+            .top-bar h1 {
+                font-size: 1.28rem;
+            }
+
+            .top-right-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .api-inline-box {
+                justify-content: space-between;
+                padding: 8px 12px;
+            }
+
+            .api-inline-box input {
+                width: 100%;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .user-profile-pill {
+                justify-content: space-between;
+                padding: 8px 12px;
+            }
+
+            /* Tata letak 4 kartu saldo ergonomis di layar HP */
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .stat-card {
+                padding: 14px 15px;
+                border-radius: 14px;
+            }
+
+            .stat-card.balance {
+                grid-column: 1 / -1;
+            }
+
+            .stat-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .stat-value {
+                font-size: 1.2rem;
+            }
+
+            .stat-card.balance .stat-value {
+                font-size: 1.45rem;
+            }
+
+            .panel-card, .projection-box, .ai-panel {
+                padding: 16px 14px;
+                border-radius: 16px;
+            }
+
+            .projection-inputs, .loan-summary, .ai-controls {
                 grid-template-columns: 1fr;
             }
+
             .form-grid, .loan-form-top, .loan-form-bottom {
                 grid-template-columns: 1fr;
             }
-            .api-inline-box input {
-                width: 100%;
+
+            .projection-list li {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .projection-list li:last-child {
+                font-size: 0.94rem;
+            }
+
+            th, td {
+                padding: 10px 10px;
+                font-size: 0.83rem;
             }
         }
     </style>
 </head>
 <body>
 
-<!-- ==================== HALAMAN LOGIN, DAFTAR & RESET SANDI ==================== -->
+<!-- ==================== HALAMAN LOGIN, MODE LOKAL & RESET SANDI ==================== -->
 <div id="authScreen" class="auth-wrapper">
     <div class="auth-header">
-        <div class="brand-icon">🌴</div>
-        <h1>Palm Finance</h1>
-        <p>by Naufal Affan • Sinkronisasi Keuangan Lintas Perangkat</p>
+        <div class="brand-icon">🐔</div>
+        <h1>Tabungan Ayam</h1>
+        <p>by Naufal Affan • Catat & Kelola Keuangan Cerdas</p>
     </div>
+
+    <!-- Tombol Masuk Tanpa Email (Simpan Lokal di Browser) -->
+    <button type="button" class="btn-local-entry" onclick="handleLocalEntry()">
+        📱 Masuk Tanpa Email (Simpan Lokal)
+    </button>
+    <div class="local-hint">Langsung pakai tanpa daftar • Data tersimpan di browser perangkat ini</div>
+
+    <div class="auth-divider"><span>atau masuk akun cloud (lintas perangkat)</span></div>
 
     <div id="authTabs" class="auth-tabs">
         <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Masuk Akun</button>
@@ -865,8 +1027,8 @@
             <input type="password" id="authPassword" placeholder="Minimal 6 karakter" minlength="6" required>
         </div>
 
-        <button type="submit" id="authSubmitBtn" class="btn-primary" style="width: 100%; padding: 12px; margin-top: 6px;">
-            Masuk ke Palm Finance
+        <button type="submit" id="authSubmitBtn" class="btn-primary" style="width: 100%; padding: 12px; margin-top: 4px;">
+            Masuk dengan Email
         </button>
     </form>
 
@@ -875,7 +1037,7 @@
     </div>
 
     <div id="googleAuthSection">
-        <div class="auth-divider"><span>atau masuk cepat</span></div>
+        <div class="auth-divider"><span>atau</span></div>
 
         <button type="button" class="btn-google" onclick="handleGoogleLogin()">
             <svg width="18" height="18" viewBox="0 0 24 24">
@@ -894,45 +1056,45 @@
     <!-- Top Header, API Key & Akun -->
     <div class="top-bar">
         <div class="brand">
-            <div class="brand-icon">🌴</div>
+            <div class="brand-icon">🐔</div>
             <div>
-                <h1>Palm Finance <span class="author-tag">by Naufal Affan</span></h1>
+                <h1>Tabungan Ayam <span class="author-tag">by Naufal Affan</span></h1>
                 <p>Pencatat arus kas harian, proyeksi tabungan & asisten keuangan berbasis AI</p>
             </div>
         </div>
 
         <div class="top-right-controls">
             <div class="api-inline-box">
-                <label for="apiKey">🔑 Gemini Key</label>
-                <input type="password" id="apiKey" placeholder="Tempel API Key..." onchange="simpanKeCloud()">
+                <label for="apiKey">🔑 Gemini</label>
+                <input type="password" id="apiKey" placeholder="Tempel API Key..." onchange="simpanData()">
                 <a href="https://aistudio.google.com/apikey" target="_blank">Ambil ↗</a>
             </div>
 
             <div class="user-profile-pill">
                 <span id="syncStatus" class="sync-badge">☁️ Tersinkronisasi</span>
-                <span id="userEmailDisplay" style="font-weight: 600; color: var(--text-main);">user@email.com</span>
+                <span id="userEmailDisplay" style="font-weight: 600; color: var(--text-main);">Mode Lokal</span>
                 <button class="btn-logout" onclick="handleLogout()">Keluar</button>
             </div>
         </div>
     </div>
 
-    <!-- 4 Summary Cards Sejajar -->
+    <!-- 4 Summary Cards -->
     <div class="summary-grid">
         <div class="stat-card balance">
             <div class="stat-label">💳 Sisa Saldo Saat Ini</div>
             <div id="totalBalance" class="stat-value">Rp 0</div>
         </div>
         <div class="stat-card">
-            <div class="stat-label">📈 Total Pemasukan</div>
+            <div class="stat-label">📈 Pemasukan</div>
             <div id="totalIncome" class="stat-value income-val">Rp 0</div>
         </div>
         <div class="stat-card">
-            <div class="stat-label">📉 Total Pengeluaran</div>
+            <div class="stat-label">📉 Pengeluaran</div>
             <div id="totalExpense" class="stat-value expense-val">Rp 0</div>
         </div>
         <div class="stat-card">
             <div class="stat-label">📊 Rasio Pengeluaran</div>
-            <div id="ratioText" class="stat-value" style="font-size: 1.25rem;">0% terpakai</div>
+            <div id="ratioText" class="stat-value" style="font-size: 1.2rem;">0% terpakai</div>
             <div class="progress-track">
                 <div id="progressFill" class="progress-fill"></div>
             </div>
@@ -1057,7 +1219,7 @@
                                 <th>Status</th>
                                 <th>Keterangan</th>
                                 <th>Nominal</th>
-                                <th style="width: 120px; text-align: center;">Aksi</th>
+                                <th style="width: 115px; text-align: center;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="loanList">
@@ -1090,7 +1252,7 @@
     </div>
 
     <div class="footer">
-        <strong>Palm Finance by Naufal Affan</strong> • Tersinkronisasi Cloud per Akun Pengguna
+        <strong>Tabungan Ayam by Naufal Affan</strong> • Aplikasi Pengelola Keuangan & Tabungan Cerdas
     </div>
 </div>
 
@@ -1125,11 +1287,17 @@
         measurementId: "G-XGFXLW31SE"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    let app = null, auth = null, db = null;
+    try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+    } catch (e) {
+        console.warn("Firebase offline atau belum terhubung:", e);
+    }
 
     // State Aplikasi
+    let storageMode = 'local'; // 'local' | 'cloud'
     let currentUser = null;
     let unsubscribeSnapshot = null;
     let saveTimer = null;
@@ -1138,6 +1306,9 @@
     let transaksi = [];
     let daftarPinjaman = [];
     let saldoSaatIni = 0;
+
+    const LOCAL_SESSION_KEY = 'tabunganAyamLocalSession';
+    const LOCAL_DATA_KEY = 'tabunganAyamLocalData';
 
     // UI Helper Auth
     function showAuthAlert(msg, type = 'error') {
@@ -1186,12 +1357,77 @@
             document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
             nameGroup.style.display = mode === 'register' ? 'block' : 'none';
             forgotLink.style.display = mode === 'login' ? 'inline' : 'none';
-            submitBtn.textContent = mode === 'login' ? 'Masuk ke Palm Finance' : 'Daftar Akun Baru';
+            submitBtn.textContent = mode === 'login' ? 'Masuk dengan Email' : 'Daftar Akun Baru';
         }
     };
 
+    // Masuk Tanpa Email (Simpan Lokal di Browser)
+    window.handleLocalEntry = function() {
+        localStorage.setItem(LOCAL_SESSION_KEY, 'true');
+        masukDashboardLokal();
+    };
+
+    function masukDashboardLokal() {
+        storageMode = 'local';
+        currentUser = null;
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+        document.body.style.alignItems = 'flex-start';
+
+        const badge = document.getElementById('syncStatus');
+        badge.textContent = "📱 Mode Lokal";
+        badge.className = "sync-badge local";
+        document.getElementById('userEmailDisplay').textContent = "Browser Perangkat Ini";
+
+        // Muat data dari localStorage
+        const saved = JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)) || {};
+        transaksi = saved.transaksi || [];
+        daftarPinjaman = saved.daftarPinjaman || [];
+
+        const proj = saved.proyeksi || { gaji: "", pengeluaran: "" };
+        document.getElementById('nextSalaryInput').value = formatRibuanString(proj.gaji);
+        document.getElementById('nextExpenseInput').value = formatRibuanString(proj.pengeluaran);
+        document.getElementById('apiKey').value = saved.geminiApiKey || "";
+
+        renderTransaksi();
+        renderPinjaman();
+    }
+
+    function masukDashboardCloud(user) {
+        storageMode = 'cloud';
+        currentUser = user;
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+        document.body.style.alignItems = 'flex-start';
+
+        const badge = document.getElementById('syncStatus');
+        badge.className = "sync-badge";
+        const labelUser = user.displayName ? `${user.displayName}` : user.email;
+        document.getElementById('userEmailDisplay').textContent = labelUser;
+
+        mulaiSinkronisasiCloud(user.uid);
+    }
+
+    function tampilkanHalamanLogin() {
+        storageMode = 'local';
+        currentUser = null;
+        transaksi = [];
+        daftarPinjaman = [];
+        document.getElementById('dashboardScreen').style.display = 'none';
+        document.getElementById('authScreen').style.display = 'block';
+        document.body.style.alignItems = 'center';
+    }
+
     window.handleEmailAuth = async function(e) {
         e.preventDefault();
+        if (!auth) {
+            showAuthAlert("Layanan login cloud sedang offline. Gunakan tombol 'Masuk Tanpa Email (Simpan Lokal)' di atas.", "error");
+            return;
+        }
         hideAuthAlert();
 
         const email = document.getElementById('authEmail').value.trim();
@@ -1228,13 +1464,17 @@
             showAuthAlert(pesan, 'error');
         } finally {
             btn.disabled = false;
-            if (authMode === 'login') btn.textContent = 'Masuk ke Palm Finance';
+            if (authMode === 'login') btn.textContent = 'Masuk dengan Email';
             else if (authMode === 'register') btn.textContent = 'Daftar Akun Baru';
             else btn.textContent = 'Kirim Link Reset Kata Sandi';
         }
     };
 
     window.handleGoogleLogin = async function() {
+        if (!auth) {
+            showAuthAlert("Layanan login Google sedang offline. Gunakan 'Masuk Tanpa Email (Simpan Lokal)'.", "error");
+            return;
+        }
         hideAuthAlert();
         try {
             const provider = new GoogleAuthProvider();
@@ -1245,36 +1485,35 @@
     };
 
     window.handleLogout = async function() {
-        if (unsubscribeSnapshot) unsubscribeSnapshot();
-        await signOut(auth);
+        document.getElementById('resultBox').style.display = 'none';
+        if (storageMode === 'local') {
+            localStorage.removeItem(LOCAL_SESSION_KEY);
+            tampilkanHalamanLogin();
+        } else {
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+            if (auth) await signOut(auth);
+        }
     };
 
-    // Pantau Status Login Pengguna
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            currentUser = user;
-            document.getElementById('authScreen').style.display = 'none';
-            document.getElementById('dashboardScreen').style.display = 'block';
-            document.body.style.alignItems = 'flex-start';
+    // Pantau Status Autentikasi saat halaman dimuat
+    if (auth) {
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                masukDashboardCloud(user);
+            } else if (localStorage.getItem(LOCAL_SESSION_KEY) === 'true') {
+                masukDashboardLokal();
+            } else {
+                tampilkanHalamanLogin();
+            }
+        });
+    } else if (localStorage.getItem(LOCAL_SESSION_KEY) === 'true') {
+        masukDashboardLokal();
+    }
 
-            const labelUser = user.displayName ? `${user.displayName} (${user.email})` : user.email;
-            document.getElementById('userEmailDisplay').textContent = labelUser;
-
-            mulaiSinkronisasiData(user.uid);
-        } else {
-            currentUser = null;
-            transaksi = [];
-            daftarPinjaman = [];
-            document.getElementById('dashboardScreen').style.display = 'none';
-            document.getElementById('authScreen').style.display = 'block';
-            document.body.style.alignItems = 'center';
-        }
-    });
-
-    // Sinkronisasi Real-time dengan Cloud Firestore per User ID
-    function mulaiSinkronisasiData(uid) {
+    // Sinkronisasi Real-time dengan Cloud Firestore
+    function mulaiSinkronisasiCloud(uid) {
         const userDocRef = doc(db, "users", uid);
-        setSyncStatus("⏳ Memuat data...");
+        setSyncStatus("⏳ Memuat...");
 
         unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
             if (docSnap.exists()) {
@@ -1292,7 +1531,7 @@
             } else {
                 transaksi = [];
                 daftarPinjaman = [];
-                simpanKeCloud();
+                window.simpanData();
             }
 
             renderTransaksi();
@@ -1308,27 +1547,38 @@
         document.getElementById('syncStatus').textContent = teks;
     }
 
-    window.simpanKeCloud = function() {
-        if (!currentUser) return;
+    // Fungsi Penyimpanan Terpadu (Otomatis Lokal atau Cloud sesuai mode aktif)
+    window.simpanData = function() {
+        const gaji = parseAngka(document.getElementById('nextSalaryInput').value);
+        const pengeluaran = parseAngka(document.getElementById('nextExpenseInput').value);
+        const geminiApiKey = document.getElementById('apiKey').value.trim();
+
+        const payload = {
+            transaksi: transaksi,
+            daftarPinjaman: daftarPinjaman,
+            proyeksi: {
+                gaji: gaji || "",
+                pengeluaran: pengeluaran || ""
+            },
+            geminiApiKey: geminiApiKey,
+            updatedAt: new Date().toISOString()
+        };
+
+        if (storageMode === 'local') {
+            localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(payload));
+            setSyncStatus("📱 Tersimpan Lokal");
+            return;
+        }
+
+        if (!currentUser || !db) return;
         setSyncStatus("⏳ Menyimpan...");
 
         clearTimeout(saveTimer);
         saveTimer = setTimeout(async () => {
             try {
-                const gaji = parseAngka(document.getElementById('nextSalaryInput').value);
-                const pengeluaran = parseAngka(document.getElementById('nextExpenseInput').value);
-                const geminiApiKey = document.getElementById('apiKey').value.trim();
-
                 await setDoc(doc(db, "users", currentUser.uid), {
                     email: currentUser.email,
-                    transaksi: transaksi,
-                    daftarPinjaman: daftarPinjaman,
-                    proyeksi: {
-                        gaji: gaji || "",
-                        pengeluaran: pengeluaran || ""
-                    },
-                    geminiApiKey: geminiApiKey,
-                    updatedAt: new Date().toISOString()
+                    ...payload
                 }, { merge: true });
 
                 setSyncStatus("☁️ Tersinkronisasi");
@@ -1424,7 +1674,7 @@
         document.getElementById('projTotalSavings').textContent = formatRupiah(totalTabungan);
 
         if (shouldSave) {
-            window.simpanKeCloud();
+            window.simpanData();
         }
     };
 
@@ -1442,21 +1692,21 @@
         document.getElementById('descInput').value = "";
         document.getElementById('amountInput').value = "";
         renderTransaksi();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     window.hapusSatu = function(index) {
         transaksi.splice(index, 1);
         renderTransaksi();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     window.hapusSemua = function() {
-        if (!confirm("Yakin ingin menghapus semua riwayat transaksi pada akun ini?")) return;
+        if (!confirm("Yakin ingin menghapus semua riwayat transaksi ini?")) return;
         transaksi = [];
         renderTransaksi();
         document.getElementById('resultBox').style.display = "none";
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     function renderPinjaman() {
@@ -1520,26 +1770,26 @@
         document.getElementById('loanAmountInput').value = "";
         document.getElementById('loanNoteInput').value = "";
         renderPinjaman();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     window.toggleLunas = function(index) {
         daftarPinjaman[index].lunas = !daftarPinjaman[index].lunas;
         renderPinjaman();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     window.hapusPinjaman = function(index) {
         daftarPinjaman.splice(index, 1);
         renderPinjaman();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     window.hapusSemuaPinjaman = function() {
-        if (!confirm("Yakin ingin mereset semua catatan pinjaman pada akun ini?")) return;
+        if (!confirm("Yakin ingin mereset semua catatan pinjaman ini?")) return;
         daftarPinjaman = [];
         renderPinjaman();
-        window.simpanKeCloud();
+        window.simpanData();
     };
 
     function formatMarkdownSederhana(teks) {
@@ -1555,7 +1805,7 @@
         const aiBtn = document.getElementById('aiBtn');
 
         if (!apiKey) {
-            alert("Harap masukkan Google Gemini API Key terlebih dahulu pada kolom di pojok kanan atas.");
+            alert("Harap masukkan Google Gemini API Key terlebih dahulu pada kolom Gemini di bagian atas.");
             return;
         }
         if (transaksi.length === 0 && daftarPinjaman.length === 0) {
