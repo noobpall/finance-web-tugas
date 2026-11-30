@@ -35,11 +35,18 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 50%, #eef2ff 100%);
             color: var(--text-main);
-            margin: 0;
-            padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+            padding: calc(18px + env(safe-area-inset-top)) clamp(10px, 2.5vw, 24px) calc(24px + env(safe-area-inset-bottom));
             min-height: 100vh;
             min-height: 100dvh;
             display: flex;
@@ -52,7 +59,7 @@
             width: 100%;
             max-width: 440px;
             background: #ffffff;
-            padding: 32px 28px;
+            padding: clamp(22px, 5vw, 34px) clamp(18px, 5vw, 30px);
             border-radius: 22px;
             box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.9);
@@ -60,19 +67,19 @@
 
         .auth-header {
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .auth-header .brand-icon {
             margin: 0 auto 12px;
-            width: 58px;
-            height: 58px;
-            font-size: 1.9rem;
+            width: 56px;
+            height: 56px;
+            font-size: 1.85rem;
         }
 
         .auth-header h1 {
             margin: 0;
-            font-size: 1.48rem;
+            font-size: clamp(1.3rem, 4.5vw, 1.5rem);
             font-weight: 700;
             color: var(--text-main);
         }
@@ -88,11 +95,13 @@
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: #ffffff;
             padding: 13px 16px;
-            font-size: 0.92rem;
+            font-size: clamp(0.86rem, 3.5vw, 0.94rem);
             font-weight: 700;
             border-radius: 12px;
             box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.45);
             margin-bottom: 6px;
+            white-space: normal;
+            text-align: center;
         }
 
         .btn-local-entry:hover {
@@ -105,6 +114,7 @@
             font-size: 0.76rem;
             color: var(--text-muted);
             margin-bottom: 16px;
+            line-height: 1.4;
         }
 
         .auth-tabs {
@@ -165,6 +175,7 @@
             font-weight: 600;
             margin-bottom: 6px;
             color: var(--text-main);
+            gap: 8px;
         }
 
         .forgot-link {
@@ -172,6 +183,7 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.78rem;
+            white-space: nowrap;
         }
 
         .forgot-link:hover {
@@ -203,7 +215,7 @@
             text-align: center;
             margin: 16px 0;
             color: #94a3b8;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
         }
 
         .auth-divider::before,
@@ -214,7 +226,7 @@
         }
 
         .auth-divider span {
-            padding: 0 12px;
+            padding: 0 10px;
         }
 
         .btn-google {
@@ -255,10 +267,10 @@
         /* ================= DASHBOARD SCREEN ================= */
         .container {
             background: var(--card-bg);
-            width: 96%;
+            width: 100%;
             max-width: 1400px;
-            padding: 32px 38px;
-            border-radius: 22px;
+            padding: clamp(16px, 3vw, 34px) clamp(14px, 3.2vw, 38px);
+            border-radius: clamp(16px, 2.5vw, 22px);
             box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.85);
             display: none;
@@ -269,52 +281,53 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 20px;
+            margin-bottom: clamp(18px, 3vw, 24px);
+            padding-bottom: clamp(14px, 2.5vw, 20px);
             border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            min-width: 0;
         }
 
         .brand-icon {
-            width: 50px;
-            height: 50px;
+            width: clamp(42px, 6vw, 50px);
+            height: clamp(42px, 6vw, 50px);
             background: linear-gradient(135deg, #059669, #10b981);
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.65rem;
+            font-size: clamp(1.35rem, 3vw, 1.65rem);
             box-shadow: 0 8px 16px -4px rgba(5, 150, 105, 0.35);
             flex-shrink: 0;
         }
 
         .top-bar h1 {
             margin: 0;
-            font-size: 1.48rem;
+            font-size: clamp(1.2rem, 3.8vw, 1.48rem);
             font-weight: 700;
             letter-spacing: -0.02em;
             color: var(--text-main);
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px 8px;
         }
 
         .author-tag {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: #047857;
             background: #ecfdf5;
             border: 1px solid #a7f3d0;
-            padding: 3px 10px;
+            padding: 2px 9px;
             border-radius: 8px;
             letter-spacing: 0;
         }
@@ -322,24 +335,26 @@
         .top-bar p {
             margin: 4px 0 0;
             color: var(--text-muted);
-            font-size: 0.86rem;
+            font-size: clamp(0.8rem, 2.5vw, 0.86rem);
+            line-height: 1.4;
         }
 
         .top-right-controls {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .api-inline-box {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: #f8fafc;
             border: 1px solid var(--border-color);
-            padding: 8px 14px;
+            padding: 8px 12px;
             border-radius: 12px;
+            min-width: 0;
         }
 
         .api-inline-box label {
@@ -352,7 +367,8 @@
         .api-inline-box input {
             padding: 7px 10px;
             font-size: 0.83rem;
-            width: 190px;
+            width: 185px;
+            min-width: 0;
         }
 
         .api-inline-box a {
@@ -366,7 +382,7 @@
         .user-profile-pill {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: #f8fafc;
             border: 1px solid var(--border-color);
             padding: 7px 12px;
@@ -376,7 +392,7 @@
         }
 
         .sync-badge {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             color: var(--primary);
             background: var(--income-bg);
@@ -406,12 +422,12 @@
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 26px;
+            gap: clamp(10px, 2vw, 18px);
+            margin-bottom: clamp(20px, 3vw, 26px);
         }
 
         .stat-card {
-            padding: 20px 22px;
+            padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2.5vw, 22px);
             border-radius: 16px;
             border: 1px solid var(--border-color);
             background: #ffffff;
@@ -419,6 +435,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
         }
 
         .stat-card:hover {
@@ -437,20 +454,22 @@
         }
 
         .stat-label {
-            font-size: 0.82rem;
+            font-size: clamp(0.76rem, 2.3vw, 0.84rem);
             font-weight: 600;
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .stat-value {
-            font-size: 1.4rem;
+            font-size: clamp(1.05rem, 3.6vw, 1.4rem);
             font-weight: 700;
-            margin-top: 8px;
+            margin-top: 6px;
             letter-spacing: -0.02em;
-            word-break: break-word;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .income-val { color: var(--income); }
@@ -479,7 +498,7 @@
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
-            gap: 26px;
+            gap: clamp(16px, 2.8vw, 26px);
             align-items: start;
         }
 
@@ -487,32 +506,35 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 24px;
+            padding: clamp(16px, 2.8vw, 24px);
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+            min-width: 0;
         }
 
         .right-column-stack {
             display: flex;
             flex-direction: column;
-            gap: 26px;
+            gap: clamp(16px, 2.8vw, 26px);
+            min-width: 0;
         }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
-            gap: 10px;
+            margin-bottom: 14px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .section-title {
-            font-size: 1.02rem;
+            font-size: clamp(0.95rem, 2.8vw, 1.04rem);
             font-weight: 700;
             margin: 0;
             color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         /* Forms */
@@ -520,7 +542,7 @@
             display: grid;
             grid-template-columns: 2fr 1.2fr 1.2fr auto;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .loan-form-top {
@@ -534,11 +556,12 @@
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         input, select {
             width: 100%;
+            min-width: 0;
             padding: 10px 13px;
             border: 1px solid var(--border-color);
             border-radius: 10px;
@@ -590,7 +613,7 @@
         }
 
         .btn-ai {
-            padding: 13px 26px;
+            padding: 13px 24px;
             font-size: 0.95rem;
             background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
             color: white;
@@ -655,8 +678,9 @@
         .projection-box {
             background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
             border: 1px solid #c7d2fe;
-            border-radius: 16px;
-            padding: 22px;
+            border-radius: 18px;
+            padding: clamp(16px, 2.8vw, 22px);
+            min-width: 0;
         }
 
         .projection-inputs {
@@ -688,17 +712,22 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 11px 16px;
+            padding: 11px 14px;
             border-bottom: 1px solid #f1f5f9;
-            font-size: 0.9rem;
+            font-size: clamp(0.82rem, 2.5vw, 0.9rem);
             gap: 10px;
+        }
+
+        .projection-list li span:last-child {
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .projection-list li:last-child {
             border-bottom: none;
             background: #ecfdf5;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
             color: #065f46;
         }
 
@@ -706,7 +735,7 @@
         .loan-summary {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 16px;
         }
 
@@ -718,6 +747,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
+            min-width: 0;
         }
 
         .mini-card span {
@@ -727,15 +757,17 @@
         }
 
         .mini-card strong {
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 3vw, 1.08rem);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Table */
+        /* Table (Desktop) */
         .table-wrapper {
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+            overflow: hidden;
         }
 
         table {
@@ -754,7 +786,6 @@
             padding: 11px 14px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
-            white-space: nowrap;
         }
 
         td {
@@ -771,10 +802,17 @@
             text-decoration: line-through;
         }
 
+        .empty-cell {
+            text-align: center;
+            color: #94a3b8;
+            padding: 24px 14px;
+            width: 100%;
+        }
+
         .pill {
             padding: 4px 10px;
             border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             display: inline-block;
             white-space: nowrap;
@@ -800,30 +838,31 @@
             background: #f8fafc;
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 24px;
-            margin-top: 26px;
+            padding: clamp(16px, 2.8vw, 24px);
+            margin-top: clamp(18px, 3vw, 26px);
         }
 
         .ai-controls {
             display: grid;
             grid-template-columns: 1fr auto;
-            gap: 14px;
+            gap: 12px;
             align-items: center;
         }
 
         .result-box {
-            margin-top: 20px;
-            padding: 22px;
+            margin-top: 18px;
+            padding: clamp(16px, 2.8vw, 22px);
             background: #ffffff;
             border: 1px solid #c7d2fe;
             border-left: 4px solid var(--accent-indigo);
             border-radius: 12px;
             line-height: 1.75;
-            font-size: 0.94rem;
+            font-size: clamp(0.88rem, 2.6vw, 0.94rem);
             color: #1e293b;
             display: none;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
             word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .result-box strong {
@@ -831,15 +870,15 @@
         }
 
         .footer {
-            margin-top: 28px;
+            margin-top: 24px;
             padding-top: 16px;
             border-top: 1px solid var(--border-color);
             text-align: center;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
         }
 
-        /* ================= MOBILE & TABLET OPTIMIZATION (iOS & Android) ================= */
+        /* ================= AUTO-ADJUST MOBILE & TABLET (iOS & Android) ================= */
         @media (max-width: 1120px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
@@ -866,92 +905,41 @@
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
-            }
-
-            .auth-wrapper {
-                padding: 26px 20px;
-                border-radius: 18px;
-            }
-
-            .container {
-                width: 100%;
-                padding: 18px 15px;
-                border-radius: 18px;
-            }
-
             .top-bar {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 14px;
-                margin-bottom: 18px;
-                padding-bottom: 16px;
-            }
-
-            .brand-icon {
-                width: 44px;
-                height: 44px;
-                font-size: 1.45rem;
-            }
-
-            .top-bar h1 {
-                font-size: 1.28rem;
             }
 
             .top-right-controls {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 10px;
             }
 
             .api-inline-box {
                 justify-content: space-between;
-                padding: 8px 12px;
             }
 
             .api-inline-box input {
                 width: 100%;
                 flex: 1;
-                min-width: 0;
             }
 
             .user-profile-pill {
                 justify-content: space-between;
-                padding: 8px 12px;
             }
 
-            /* Tata letak 4 kartu saldo ergonomis di layar HP */
+            /* Tata letak kartu saldo auto-adjust di layar HP */
             .summary-grid {
                 grid-template-columns: 1fr 1fr;
-                gap: 10px;
-                margin-bottom: 20px;
             }
 
-            .stat-card {
-                padding: 14px 15px;
-                border-radius: 14px;
-            }
-
-            .stat-card.balance {
-                grid-column: 1 / -1;
-            }
-
+            .stat-card.balance,
             .stat-card:last-child {
                 grid-column: 1 / -1;
             }
 
-            .stat-value {
-                font-size: 1.2rem;
-            }
-
             .stat-card.balance .stat-value {
-                font-size: 1.45rem;
-            }
-
-            .panel-card, .projection-box, .ai-panel {
-                padding: 16px 14px;
-                border-radius: 16px;
+                font-size: clamp(1.35rem, 6vw, 1.65rem);
             }
 
             .projection-inputs, .loan-summary, .ai-controls {
@@ -962,18 +950,88 @@
                 grid-template-columns: 1fr;
             }
 
-            .projection-list li {
-                padding: 10px 12px;
-                font-size: 0.85rem;
+            /* AUTO-ADJUST TABEL MENJADI KARTU MOBILE (Bebas Geser Kanan-Kiri) */
+            table, thead, tbody, tr, td {
+                display: block;
+                width: 100%;
             }
 
-            .projection-list li:last-child {
-                font-size: 0.94rem;
+            thead {
+                display: none;
             }
 
-            th, td {
-                padding: 10px 10px;
-                font-size: 0.83rem;
+            tbody tr {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px 10px;
+                padding: 13px 14px;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            tbody td {
+                padding: 0;
+                border: none;
+                width: auto;
+            }
+
+            /* Baris Transaksi Harian di Mobile */
+            #transactionList td:nth-child(1) {
+                flex: 1 1 55%;
+                font-size: 0.92rem;
+                word-break: break-word;
+            }
+            #transactionList td:nth-child(3) {
+                flex: 0 0 auto;
+                text-align: right;
+                font-size: 0.92rem;
+            }
+            #transactionList td:nth-child(2) {
+                flex: 1 1 auto;
+            }
+            #transactionList td:nth-child(4) {
+                flex: 0 0 auto;
+            }
+
+            /* Baris Pinjaman / Utang-Piutang di Mobile */
+            #loanList td:nth-child(1) {
+                flex: 0 1 auto;
+                font-size: 0.92rem;
+            }
+            #loanList td:nth-child(2) {
+                flex: 1 1 auto;
+            }
+            #loanList td:nth-child(4) {
+                flex: 0 0 auto;
+                text-align: right;
+                font-size: 0.92rem;
+            }
+            #loanList td:nth-child(3) {
+                flex: 1 1 55%;
+                font-size: 0.82rem;
+                word-break: break-word;
+            }
+            #loanList td:nth-child(5) {
+                flex: 0 0 auto;
+            }
+
+            tbody td.empty-cell {
+                width: 100% !important;
+                flex: 1 1 100% !important;
+                text-align: center !important;
+                padding: 14px 6px !important;
+            }
+        }
+
+        /* Layar HP Ekstra Kecil (< 380px seperti iPhone SE / Android mini) */
+        @media (max-width: 380px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -1094,7 +1152,7 @@
         </div>
         <div class="stat-card">
             <div class="stat-label">📊 Rasio Pengeluaran</div>
-            <div id="ratioText" class="stat-value" style="font-size: 1.2rem;">0% terpakai</div>
+            <div id="ratioText" class="stat-value">0% terpakai</div>
             <div class="progress-track">
                 <div id="progressFill" class="progress-fill"></div>
             </div>
@@ -1132,7 +1190,7 @@
                     </thead>
                     <tbody id="transactionList">
                         <tr>
-                            <td colspan="4" style="text-align: center; color: #94a3b8; padding: 28px;">
+                            <td colspan="4" class="empty-cell">
                                 Belum ada transaksi. Tambahkan pemasukan atau pengeluaran di atas.
                             </td>
                         </tr>
@@ -1162,19 +1220,19 @@
 
                 <ul class="projection-list">
                     <li>
-                        <span>1. Sisa Saldo Tabungan Saat Ini</span>
+                        <span>1. Sisa Saldo Saat Ini</span>
                         <span id="projCurrentBalance" style="font-weight: 600;">Rp 0</span>
                     </li>
                     <li>
-                        <span>2. (+) Perkiraan Gaji Bulan Depan</span>
+                        <span>2. (+) Perkiraan Gaji</span>
                         <span id="projSalary" class="income-val" style="font-weight: 600;">+ Rp 0</span>
                     </li>
                     <li>
-                        <span>3. (-) Estimasi Pengeluaran Bulan Depan</span>
+                        <span>3. (-) Estimasi Keluar</span>
                         <span id="projExpense" class="expense-val" style="font-weight: 600;">- Rp 0</span>
                     </li>
                     <li>
-                        <span>4. (=) Perkiraan Total Tabungan</span>
+                        <span>4. (=) Perkiraan Total</span>
                         <span id="projTotalSavings">Rp 0</span>
                     </li>
                 </ul>
@@ -1189,11 +1247,11 @@
 
                 <div class="loan-summary">
                     <div class="mini-card">
-                        <span>📤 Meminjamkan ke Orang (Piutang)</span>
+                        <span>📤 Meminjamkan (Piutang)</span>
                         <strong id="totalReceivable" class="indigo-val">Rp 0</strong>
                     </div>
                     <div class="mini-card">
-                        <span>📥 Kita Pinjam dari Orang (Utang)</span>
+                        <span>📥 Kita Pinjam (Utang)</span>
                         <strong id="totalDebt" class="amber-val">Rp 0</strong>
                     </div>
                 </div>
@@ -1207,7 +1265,7 @@
                     </select>
                 </div>
                 <div class="loan-form-bottom">
-                    <input type="text" id="loanNoteInput" placeholder="Keterangan / tanggal jatuh tempo (opsional)">
+                    <input type="text" id="loanNoteInput" placeholder="Keterangan / jatuh tempo (opsional)">
                     <button class="btn-indigo" onclick="tambahPinjaman()">+ Catat Pinjaman</button>
                 </div>
 
@@ -1224,7 +1282,7 @@
                         </thead>
                         <tbody id="loanList">
                             <tr>
-                                <td colspan="5" style="text-align: center; color: #94a3b8; padding: 24px;">
+                                <td colspan="5" class="empty-cell">
                                     Belum ada catatan pinjaman atau meminjamkan uang.
                                 </td>
                             </tr>
@@ -1297,7 +1355,7 @@
     }
 
     // State Aplikasi
-    let storageMode = 'local'; // 'local' | 'cloud'
+    let storageMode = 'local';
     let currentUser = null;
     let unsubscribeSnapshot = null;
     let saveTimer = null;
@@ -1381,7 +1439,6 @@
         badge.className = "sync-badge local";
         document.getElementById('userEmailDisplay').textContent = "Browser Perangkat Ini";
 
-        // Muat data dari localStorage
         const saved = JSON.parse(localStorage.getItem(LOCAL_DATA_KEY)) || {};
         transaksi = saved.transaksi || [];
         daftarPinjaman = saved.daftarPinjaman || [];
@@ -1619,7 +1676,7 @@
         if (transaksi.length === 0) {
             list.innerHTML = `
                 <tr>
-                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 28px;">
+                    <td colspan="4" class="empty-cell">
                         Belum ada transaksi. Tambahkan pemasukan atau pengeluaran di atas.
                     </td>
                 </tr>`;
@@ -1717,7 +1774,7 @@
         if (daftarPinjaman.length === 0) {
             list.innerHTML = `
                 <tr>
-                    <td colspan="5" style="text-align: center; color: #94a3b8; padding: 24px;">
+                    <td colspan="5" class="empty-cell">
                         Belum ada catatan pinjaman atau meminjamkan uang.
                     </td>
                 </tr>`;
