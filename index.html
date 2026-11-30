@@ -58,6 +58,7 @@
         }
 
         [data-theme="dark"] {
+            color-scheme: dark;
             --primary: #10b981;
             --primary-hover: #059669;
             --primary-soft: rgba(16, 185, 129, 0.14);
@@ -817,9 +818,14 @@
         }
 
         input:focus, select:focus {
+            
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        select option {
+            background-color: var(--card-bg);
+            color: var(--text-main);
         }
 
         button {
