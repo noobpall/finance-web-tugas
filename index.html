@@ -667,6 +667,35 @@
             filter: brightness(0.95);
         }
 
+        /* Kartu Sambutan Profil Besar */
+        .welcome-banner-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: var(--proj-gradient);
+            border: 1px solid var(--primary-border);
+            border-radius: 16px;
+            padding: clamp(16px, 3vw, 22px) clamp(18px, 3.2vw, 26px);
+            margin-bottom: 18px;
+        }
+
+        .welcome-banner-text h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 4.2vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .welcome-banner-text p {
+            margin: 5px 0 0;
+            font-size: clamp(0.84rem, 2.5vw, 0.92rem);
+            color: var(--text-muted);
+        }
+
         /* Migration Banner (Lokal -> Cloud) */
         .migration-banner {
             display: none;
@@ -831,35 +860,6 @@
             margin-bottom: 14px;
             gap: 8px;
             flex-wrap: wrap;
-        }
-
-       /* Kartu Sambutan Profil Besar */
-        .welcome-banner-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            background: var(--proj-gradient);
-            border: 1px solid var(--primary-border);
-            border-radius: 16px;
-            padding: clamp(16px, 3vw, 22px) clamp(18px, 3.2vw, 26px);
-            margin-bottom: 18px;
-        }
-
-        .welcome-banner-text h2 {
-            margin: 0;
-            font-size: clamp(1.35rem, 4.2vw, 1.8rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        .welcome-banner-text p {
-            margin: 5px 0 0;
-            font-size: clamp(0.84rem, 2.5vw, 0.92rem);
-            color: var(--text-muted);
         }
 
         /* Judul Tiap Fitur Diperbesar */
@@ -1801,6 +1801,7 @@
             </div>
         </div>
     </div>
+
     <!-- Kartu Sambutan Profil Besar -->
     <div class="welcome-banner-card">
         <div class="welcome-banner-text">
@@ -2224,6 +2225,8 @@
         deleteUser,
         GoogleAuthProvider,
         signInWithPopup,
+        signInWithRedirect,
+        getRedirectResult,
         signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
@@ -2316,7 +2319,7 @@
         }
     };
 
-// ================= STATE APLIKASI & AKUN =================
+    // ================= STATE APLIKASI & AKUN =================
     let storageMode = 'local';
     let currentUser = null;
     let unsubUserDoc = null;
@@ -2453,7 +2456,7 @@
         }
     };
 
-  function perbaruiLabelHeader() {
+    function perbaruiLabelHeader() {
         const greetingEl = document.getElementById('welcomeGreetingName');
         const greetingSubEl = document.getElementById('welcomeGreetingSub');
 
@@ -2667,18 +2670,37 @@
         }
     };
 
+    if (auth) {
+        getRedirectResult(auth).catch((err) => {
+            if (err.code === 'auth/unauthorized-domain') {
+                showAuthAlert("Domain website ini belum didaftarkan di Firebase Console (Authentication > Settings > Authorized domains).", 'error');
+            } else {
+                showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+            }
+        });
+    }
+
     window.handleGoogleLogin = async function() {
         if (!auth) {
             showAuthAlert("Layanan login Google sedang offline. Gunakan 'Masuk Tanpa Email (Simpan Lokal)'.", "error");
             return;
         }
         hideAuthAlert();
+        const provider = new GoogleAuthProvider();
         try {
-            const provider = new GoogleAuthProvider();
             await signInWithPopup(auth, provider);
-            
         } catch (err) {
-            showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+            if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+                try {
+                    await signInWithRedirect(auth, provider);
+                } catch (redirErr) {
+                    showAuthAlert("Gagal masuk dengan Google: " + redirErr.message, 'error');
+                }
+            } else if (err.code === 'auth/unauthorized-domain') {
+                showAuthAlert("Domain website ini belum didaftarkan di Firebase Console (Authentication > Settings > Authorized domains).", 'error');
+            } else if (err.code !== 'auth/popup-closed-by-user') {
+                showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+            }
         }
     };
 
