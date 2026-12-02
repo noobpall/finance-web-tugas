@@ -2667,17 +2667,31 @@
         }
     };
 
+ if (auth) {
+        getRedirectResult(auth).catch((err) => {
+            showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+        });
+    }
+
     window.handleGoogleLogin = async function() {
         if (!auth) {
             showAuthAlert("Layanan login Google sedang offline. Gunakan 'Masuk Tanpa Email (Simpan Lokal)'.", "error");
             return;
         }
         hideAuthAlert();
+        const provider = new GoogleAuthProvider();
         try {
-            const provider = new GoogleAuthProvider();
             await signInWithPopup(auth, provider);
         } catch (err) {
-            showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+            if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+                try {
+                    await signInWithRedirect(auth, provider);
+                } catch (redirErr) {
+                    showAuthAlert("Gagal masuk dengan Google: " + redirErr.message, 'error');
+                }
+            } else if (err.code !== 'auth/popup-closed-by-user') {
+                showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+            }
         }
     };
 
