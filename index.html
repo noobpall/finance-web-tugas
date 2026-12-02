@@ -2680,29 +2680,19 @@
         });
     }
 
-    window.handleGoogleLogin = async function() {
-        if (!auth) {
-            showAuthAlert("Layanan login Google sedang offline. Gunakan 'Masuk Tanpa Email (Simpan Lokal)'.", "error");
-            return;
-        }
-        hideAuthAlert();
-        const provider = new GoogleAuthProvider();
-        try {
-            await signInWithPopup(auth, provider);
-        } catch (err) {
-            if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
-                try {
-                    await signInWithRedirect(auth, provider);
-                } catch (redirErr) {
-                    showAuthAlert("Gagal masuk dengan Google: " + redirErr.message, 'error');
-                }
-            } else if (err.code === 'auth/unauthorized-domain') {
-                showAuthAlert("Domain website ini belum didaftarkan di Firebase Console (Authentication > Settings > Authorized domains).", 'error');
-            } else if (err.code !== 'auth/popup-closed-by-user') {
-                showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
-            }
-        }
-    };
+window.handleGoogleLogin = async function() {
+    if (!auth) {
+        showAuthAlert("Layanan login Google sedang offline. Gunakan 'Masuk Tanpa Email (Simpan Lokal)'.", "error");
+        return;
+    }
+    hideAuthAlert();
+    const provider = new GoogleAuthProvider();
+    try {
+        await signInWithRedirect(auth, provider);
+    } catch (err) {
+        showAuthAlert("Gagal masuk dengan Google: " + err.message, 'error');
+    }
+};
 
     window.handleLogout = async function() {
         document.getElementById('resultBox').style.display = 'none';
